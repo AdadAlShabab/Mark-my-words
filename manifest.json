@@ -1,0 +1,65 @@
+{
+  "manifest_version": 3,
+  "name": "Mark My Words – File to Markdown",
+  "short_name": "MarkMyWords",
+  "version": "1.0.0",
+  "description": "Convert ANY file type to clean, AI-ready Markdown. Cuts LLM input token costs by up to 90%. Fully local — your files never leave your browser.",
+  "author": "Mark My Words",
+
+  "permissions": [
+    "downloads",
+    "storage",
+    "offscreen",
+    "contextMenus",
+    "notifications",
+    "clipboardWrite",
+    "activeTab",
+    "scripting",
+    "sidePanel"
+  ],
+  "host_permissions": ["<all_urls>"],
+
+  "side_panel": {
+    "default_path": "popup/popup.html"
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*"
+      ],
+      "js": ["content/aiDropInterceptor.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Mark My Words",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

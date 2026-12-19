@@ -1,0 +1,16 @@
+{
+  "name": "mark-my-words",
+  "version": "1.0.0",
+  "description": "Chrome extension that converts ANY file type to AI-ready Markdown",
+  "private": true,
+  "scripts": {
+    "icons": "node scripts/generateIcons.js",
+    "libs": "node scripts/downloadLibs.js",
+    "setup": "npm run libs && npm run icons",
+    "package": "node scripts/package.js",
+    "test": "node --check background.js && node --check offscreen/offscreen.js && node --check popup/popup.js"
+  },
+  "devDependencies": {
+    "archiver": "^6.0.1"
+  }
+}
